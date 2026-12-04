@@ -11,7 +11,8 @@ public final class JSON5Encoder {
 
     /// How `Date` values are encoded.
     public enum DateEncodingStrategy {
-        /// Encode dates as a `Double` of seconds since 1970-01-01 00:00:00 UTC.
+        /// Encode dates using `Date`'s default `Encodable` conformance
+        /// (seconds since the reference date, 2001-01-01).
         case deferredToDate
         /// Encode dates as a `Double` of seconds since 1970-01-01 00:00:00 UTC.
         case secondsSince1970

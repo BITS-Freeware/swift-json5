@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (Writer) — done.
-- **Last done:** M4 (2026-12-04) — `JSON5.Writer` writes strict JSON, compact JSON5 and pretty JSON5. Options: indent, quote style (single/double), unquoted keys (only valid identifiers), trailing commas, sorted keys. Strict mode rejects non-JSON number literals (Infinity, NaN, hex, leading zeros, signed numbers). Numbers keep their source text. 22 unit tests + 1,000 seeded round-trips in each style (compact, pretty, strict); strict output accepted by JSONSerialization. check.sh green: 78 tests, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing.
-- **Next step:** M5 (Codable) — read the M5 section of ROADMAP.md and build JSON5Encoder/JSON5Decoder.
+- **Current milestone:** M5 (Codable) — in progress.
+- **Last done:** M5 encoder (2026-12-04) — `JSON5Encoder`: scalars, structs, enums, optionals, arrays, dictionaries, `Date`/`Data`/`UUID` strategies, key strategies (snake case), non-conforming float strategies mapped to JSON5 `Infinity`/`NaN`. 12 unit tests. Fixed infinite recursion (missing concrete unsigned-integer encode overloads in the three containers). 90 tests green, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_.
+- **Next step:** M5 decoder — build `JSON5Decoder` (mirror the encoder: scalars, structs, enums, optionals, `Date`/`Data`/`UUID` strategies, key strategies, non-conforming floats), then a nested-model round-trip test in every writer style.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer

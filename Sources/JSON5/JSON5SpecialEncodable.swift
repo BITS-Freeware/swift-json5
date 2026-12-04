@@ -11,7 +11,8 @@ extension Date: _JSON5SpecialEncodable {
         let strategy = encoder.encoder.dateEncodingStrategy
         switch strategy {
         case .deferredToDate:
-            // Use Date's default Encodable conformance (seconds since 1970).
+            // Use Date's default Encodable conformance (seconds since the
+            // reference date, 2001-01-01).
             let child = JSON5ValueEncoder(
                 encoder: encoder.encoder,
                 codingPath: encoder.codingPath,
