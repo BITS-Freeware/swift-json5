@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M5 (Codable) — in progress.
-- **Last done:** M5 encoder (2026-12-04) — `JSON5Encoder`: scalars, structs, enums, optionals, arrays, dictionaries, `Date`/`Data`/`UUID` strategies, key strategies (snake case), non-conforming float strategies mapped to JSON5 `Infinity`/`NaN`. 12 unit tests. Fixed infinite recursion (missing concrete unsigned-integer encode overloads in the three containers). 90 tests green, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_.
-- **Next step:** M5 decoder — build `JSON5Decoder` (mirror the encoder: scalars, structs, enums, optionals, `Date`/`Data`/`UUID` strategies, key strategies, non-conforming floats), then a nested-model round-trip test in every writer style.
+- **Last done:** M5 decoder (2026-12-04) — `JSON5Decoder`: scalars, structs, enums, optionals, arrays, dictionaries, `Date`/`Data`/`UUID` strategies, key strategies, non-conforming floats (default `.throw`, matching Foundation; `.convertString` accepts both the string forms and the native `Infinity`/`NaN` literals the Writer emits). 26 unit tests. Fixed a real bug: the top-level `decode<T>` bypassed the `_JSON5SpecialDecodable` dispatch that the keyed/unkeyed containers use, so a top-level `Date`/`Data`/`UUID` ignored the configured strategies. 116 tests green, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_.
+- **Next step:** M5 nested-model round-trip test in every writer style (strict, compact, pretty), then mark M5 done.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -22,3 +22,4 @@
 - 2026-12-04: M3 CI fix — Linux test failed on two Darwin-vs-corelibs Foundation differences: (1) corelibs JSONSerialization parses non-integer numbers to the nearest Double (its fromJSONNumber only uses Decimal when digitCount > 17), so the number comparison now uses `Double(text) == n.doubleValue` (both the nearest Double to the same text) instead of a lossy NSDecimalNumber conversion; (2) corelibs keeps the last value for a duplicate key, Darwin keeps the first, so the object comparison reduces ours to each and passes if either matches. Pushed (a75e8cf).
 - 2026-12-04: M3 done — CI green on ubuntu-latest and macos-latest (a75e8cf, d318c98). ADR 0002 updated for the cross-platform comparison. 56 tests; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing.
 - 2026-12-04: M4 (Writer) — JSON5.Writer (strict JSON, compact + pretty JSON5; indent, quote style, unquoted keys, trailing commas, sorted keys; strict rejects non-JSON numbers). 22 unit tests + 1,000 seeded round-trips per style; strict output accepted by JSONSerialization. check.sh green (78 tests). Pushed (31d8579).
+- 2026-12-04: M5 decoder — JSON5Decoder mirroring the encoder (scalars, structs, enums, optionals, Date/Data/UUID + key + non-conforming-float strategies). 26 unit tests. Fixed top-level decode<T> to route through _JSON5SpecialDecodable so top-level Date/Data/UUID honor the configured strategies. 116 tests green; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_. Pushed (9d3ab35).
