@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (Writer) — starting.
-- **Last done:** M3 (2026-12-04) — `JSONCompatTests` asserts every grammar-related `y_` case in JSONTestSuite parses to the same value as `JSONSerialization` (95 cases, 0 mismatches; ADR 0002). `docs/COMPATIBILITY.md` documents all 27 `n_` cases the parser accepts (valid JSON5, invalid strict JSON) with the exact input and the JSON5 feature that makes each valid. check.sh green; 56 tests pass; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing. CI green on ubuntu-latest and macos-latest (a75e8cf, d318c98). M3 done.
-- **Next step:** M4 (Writer) — read the M4 section of ROADMAP.md and build the JSON5 writer.
+- **Current milestone:** M4 (Writer) — done.
+- **Last done:** M4 (2026-12-04) — `JSON5.Writer` writes strict JSON, compact JSON5 and pretty JSON5. Options: indent, quote style (single/double), unquoted keys (only valid identifiers), trailing commas, sorted keys. Strict mode rejects non-JSON number literals (Infinity, NaN, hex, leading zeros, signed numbers). Numbers keep their source text. 22 unit tests + 1,000 seeded round-trips in each style (compact, pretty, strict); strict output accepted by JSONSerialization. check.sh green: 78 tests, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing.
+- **Next step:** M5 (Codable) — read the M5 section of ROADMAP.md and build JSON5Encoder/JSON5Decoder.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -21,3 +21,4 @@
 - 2026-12-04: M3 CI fix — Linux build failed on Darwin-only kCFBooleanTrue/False. Per the new AGENTS.md rule (no CoreFoundation/Darwin/Obj-C bridging on Linux), the `.bool` comparison now uses a plain `n.boolValue == b`: both sides parse the same text, so a boolean is always a boolean NSNumber and no type-id check is needed. No CF/Darwin/Obj-C anywhere. Pushed (69630d5).
 - 2026-12-04: M3 CI fix — Linux test failed on two Darwin-vs-corelibs Foundation differences: (1) corelibs JSONSerialization parses non-integer numbers to the nearest Double (its fromJSONNumber only uses Decimal when digitCount > 17), so the number comparison now uses `Double(text) == n.doubleValue` (both the nearest Double to the same text) instead of a lossy NSDecimalNumber conversion; (2) corelibs keeps the last value for a duplicate key, Darwin keeps the first, so the object comparison reduces ours to each and passes if either matches. Pushed (a75e8cf).
 - 2026-12-04: M3 done — CI green on ubuntu-latest and macos-latest (a75e8cf, d318c98). ADR 0002 updated for the cross-platform comparison. 56 tests; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing.
+- 2026-12-04: M4 (Writer) — JSON5.Writer (strict JSON, compact + pretty JSON5; indent, quote style, unquoted keys, trailing commas, sorted keys; strict rejects non-JSON numbers). 22 unit tests + 1,000 seeded round-trips per style; strict output accepted by JSONSerialization. check.sh green (78 tests). Pushed (31d8579).
