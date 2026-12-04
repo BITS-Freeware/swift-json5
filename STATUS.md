@@ -7,7 +7,7 @@
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware (per ROADMAP M8: "Then list 'Move to BITS-Freeware' under Needs the Maintainer").
+- Nothing.
 
 ## Log
 
@@ -27,3 +27,4 @@
 - 2026-12-04: M6 — `JSON5.Document` trivia-preserving edits (ADR 0030): `SpanParser` span tree, `replace`/`remove`/`add` by `Path`, line-based remove + 3-way add, `write()` applies byte-span edits descending. 12 `DocumentTests` on two commented config fixtures; output diff touches only edited values. Split `Document.swift` (449) into `Document.swift` (303) + `DocumentSpans.swift` (150). 129 tests green; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_. check.sh green. Pushed (49fb599); CI green.
 - 2026-12-04: M7 — `json5-bench` executable (parse + write a generated JSON5 document of a target size; prints size, times, throughput). `scripts/check.sh` runs quick mode (`json5-bench 1`) after the tests. `docs/PERF.md` records the full 10 MB numbers (parse ~1.0 s / 10.7 MB/s, write ~0.23 s / 33.6 MB/s, debug, arm64). check.sh green (129 tests + conformance + quick bench). Pushed (04b5e8a); CI green.
 - 2026-12-04: M8 — README API guide (installation, parsing, reading values, writing, Codable, configuration-file editing, errors) with examples verified by compiling and running them against the built module; `CHANGELOG.md` 0.1.0 entry; tag `v0.1.0` pushed. check.sh green. All milestones (M0–M8) complete.
+- 2026-12-04: moved to BITS-Freeware/swift-json5.
