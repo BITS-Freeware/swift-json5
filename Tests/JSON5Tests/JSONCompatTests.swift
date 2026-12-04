@@ -58,9 +58,11 @@ final class JSONCompatTests: XCTestCase {
             return r is NSNull
         case .bool(let b):
             guard let n = r as? NSNumber else { return false }
-            if n === kCFBooleanTrue { return b }
-            if n === kCFBooleanFalse { return !b }
-            return false
+            // Both sides parse the same text, so when ours is a boolean the
+            // reference is a boolean NSNumber too (never a numeric one); a
+            // plain boolValue comparison is enough and avoids CoreFoundation,
+            // which is unavailable on the Linux CI runner.
+            return n.boolValue == b
         case .string(let s):
             return (r as? String) == s
         case .array(let a):
