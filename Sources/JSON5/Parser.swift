@@ -84,13 +84,14 @@ private struct State {
         }
         // NBSP (U+00A0) and the Unicode space separators.
         if b == 0xC2 { return i + 1 < bytes.count && bytes[i + 1] == 0xA0 }
-        if b == 0xE1 { return i + 2 < bytes.count && bytes[i + 1] == 0xA0 && (bytes[i + 2] == 0x80 || bytes[i + 2] == 0x81) }
+        if b == 0xE1 { return i + 2 < bytes.count && bytes[i + 1] == 0x9A && (bytes[i + 2] == 0x80 || bytes[i + 2] == 0x81) }
         if b == 0xE2 {
             if i + 2 < bytes.count {
                 let b1 = bytes[i + 1], b2 = bytes[i + 2]
-                if b1 == 0x80 { return b2 >= 0x80 && b2 <= 0x8A }   // U+2000–U+200A
-                if b1 == 0x82 { return b2 == 0x88 || b2 == 0x89 }   // U+2028, U+2029
-                if b1 == 0x87 { return b2 == 0xAF }                 // U+202F
+                if b1 == 0x80 {
+                    // U+2000–U+200A, U+2028, U+2029, U+202F
+                    return (b2 >= 0x80 && b2 <= 0x8A) || b2 == 0xA8 || b2 == 0xA9 || b2 == 0xAF
+                }
                 if b1 == 0x81 { return b2 == 0x9F }                 // U+205F
             }
             return false
