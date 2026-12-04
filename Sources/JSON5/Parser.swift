@@ -484,7 +484,9 @@ private struct State {
 
 // MARK: - UTF-8 sequence length
 
-private func utf8Len(_ b: UInt8) -> Int {
+/// The number of bytes in the UTF-8 sequence whose lead byte is `b`.
+/// Shared by `Parser` and `SpanParser`.
+func utf8Len(_ b: UInt8) -> Int {
     if b < 0x80 { return 1 }
     if b & 0xE0 == 0xC0 { return 2 }
     if b & 0xF0 == 0xE0 { return 3 }

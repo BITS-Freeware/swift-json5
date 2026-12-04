@@ -1,0 +1,27 @@
+// Application configuration
+// (do not edit by hand)
+{
+  name: "my-app",
+  version: "1.0.0",
+  debug: false,
+  server: {
+    host: "0.0.0.0",
+    port: 8080,
+    // TLS settings
+    tls: {
+      enabled: true,
+      cert: "/etc/certs/server.crt",
+      key: "/etc/certs/server.key",
+    },
+  },
+  features: [
+    "auth",
+    "metrics",
+    // "billing" — disabled for now
+    "logging",
+  ],
+  limits: {
+    maxConnections: 100,
+    timeout: 30,
+  },
+}

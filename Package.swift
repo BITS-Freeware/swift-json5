@@ -18,7 +18,7 @@ let package = Package(
             name: "JSON5Tests",
             dependencies: ["JSON5"],
             path: "Tests/JSON5Tests",
-            resources: [.copy("Conformance")]
+            resources: [.copy("Conformance"), .copy("Fixtures")]
         ),
     ]
 )
