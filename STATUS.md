@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M5 (Codable) — in progress.
-- **Last done:** M5 decoder (2026-12-04) — `JSON5Decoder`: scalars, structs, enums, optionals, arrays, dictionaries, `Date`/`Data`/`UUID` strategies, key strategies, non-conforming floats (default `.throw`, matching Foundation; `.convertString` accepts both the string forms and the native `Infinity`/`NaN` literals the Writer emits). 26 unit tests. Fixed a real bug: the top-level `decode<T>` bypassed the `_JSON5SpecialDecodable` dispatch that the keyed/unkeyed containers use, so a top-level `Date`/`Data`/`UUID` ignored the configured strategies. 116 tests green, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_.
-- **Next step:** M5 nested-model round-trip test in every writer style (strict, compact, pretty), then mark M5 done.
+- **Current milestone:** M6 (Configuration files) — not started.
+- **Last done:** M5 (Codable) (2026-12-04) — `JSON5Encoder` + `JSON5Decoder`: scalars, structs, enums, optionals, arrays, dictionaries, `Date`/`Data`/`UUID` strategies, key strategies (snake case), non-conforming floats (default `.throw`, matching Foundation; `.convertString` accepts both the string forms and the native `Infinity`/`NaN` literals the Writer emits). Fixed a real bug: the top-level `decode<T>` bypassed the `_JSON5SpecialDecodable` dispatch that the keyed/unkeyed containers use, so a top-level `Date`/`Data`/`UUID` ignored the configured strategies. Nested model round-trips in every writer style (strict, compact, pretty). 117 tests green, conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_.
+- **Next step:** M6 — `JSON5.Document`: parse with trivia (comments + whitespace) attached, replace/add/remove values by path, write back with everything else unchanged. Tests edit sample config files (with comments) and the output diff touches only the edited values.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -23,3 +23,4 @@
 - 2026-12-04: M3 done — CI green on ubuntu-latest and macos-latest (a75e8cf, d318c98). ADR 0002 updated for the cross-platform comparison. 56 tests; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_ expected-failing.
 - 2026-12-04: M4 (Writer) — JSON5.Writer (strict JSON, compact + pretty JSON5; indent, quote style, unquoted keys, trailing commas, sorted keys; strict rejects non-JSON numbers). 22 unit tests + 1,000 seeded round-trips per style; strict output accepted by JSONSerialization. check.sh green (78 tests). Pushed (31d8579).
 - 2026-12-04: M5 decoder — JSON5Decoder mirroring the encoder (scalars, structs, enums, optionals, Date/Data/UUID + key + non-conforming-float strategies). 26 unit tests. Fixed top-level decode<T> to route through _JSON5SpecialDecodable so top-level Date/Data/UUID honor the configured strategies. 116 tests green; conformance json5-tests 114/114, JSONTestSuite 256 y_ + 27 n_. Pushed (9d3ab35).
+- 2026-12-04: M5 done — added nested-model round-trip test across strict/compact/pretty writer styles (117 tests green). M5 complete. Pushed (a675833).
