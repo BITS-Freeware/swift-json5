@@ -265,4 +265,32 @@ final class DecoderTests: XCTestCase {
         let back = try JSON5Decoder().decode(WithEnum.self, from: data)
         XCTAssertEqual(back, value)
     }
+
+    func testNestedRoundTripEveryStyle() throws {
+        let model = Outer(
+            title: "hello",
+            active: true,
+            ratio: 0.25,
+            tags: ["a", "b"],
+            inner: Inner(name: "n", count: 3),
+            missing: nil,
+            present: "here",
+            map: ["x": 1, "y": 2],
+            when: Date(timeIntervalSince1970: 1_700_000_000),
+            blob: Data([1, 2, 3]),
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+        )
+        let styles: [Writer.Options] = [
+            Writer.Options(strict: true),
+            Writer.Options(indent: nil),
+            Writer.Options(indent: "  "),
+        ]
+        for options in styles {
+            var encoder = JSON5Encoder()
+            encoder.writerOptions = options
+            let text = try encoder.encodeString(model)
+            let back = try JSON5Decoder().decode(Outer.self, from: text)
+            XCTAssertEqual(back, model, "round-trip failed for \(options)")
+        }
+    }
 }
