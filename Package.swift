@@ -14,6 +14,11 @@ let package = Package(
     ],
     targets: [
         .target(name: "JSON5", path: "Sources/JSON5"),
+        .executableTarget(
+            name: "json5-bench",
+            dependencies: ["JSON5"],
+            path: "Sources/json5-bench"
+        ),
         .testTarget(
             name: "JSON5Tests",
             dependencies: ["JSON5"],
