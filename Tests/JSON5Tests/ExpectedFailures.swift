@@ -11,8 +11,10 @@
 // set holds the JSONTestSuite `n_` cases that are invalid as strict
 // JSON but valid as JSON5 (comments, trailing commas, unquoted keys,
 // single quotes, form feed, `+` sign, hex, Infinity/NaN, leading or
-// trailing decimal points, repeated keys). Those are documented in
-// docs/COMPATIBILITY.md and removed in M3 as the parser tightens.
+// trailing decimal points, repeated keys). The parser correctly
+// accepts them, so they are expected failures of the strict-JSON
+// expectation. Each one is documented in docs/COMPATIBILITY.md with
+// the JSON5 feature that makes it valid.
 // A case must never be listed here without a reason.
 
 enum ExpectedFailures {
