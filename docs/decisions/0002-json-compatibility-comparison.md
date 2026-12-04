@@ -13,23 +13,34 @@ comparison would report false mismatches.
 ## Decision
 
 The compatibility test reduces each side to the value a strict-JSON reader
-would produce before comparing:
+would produce before comparing. `JSONSerialization` behaves differently on
+Darwin and on Linux (corelibs-foundation), so the comparison is written to
+hold on both:
 
-- **Duplicate object keys** — first occurrence wins. This matches what
-  `JSONSerialization` actually returns (it keeps the first value for a
-  repeated key), so the comparison is faithful to the reference, not just a
-  convenience.
-- **Numbers** — compared as `Decimal` first (exact), falling back to `Double`
-  for values that do not fit exactly in a `Decimal`. This keeps the test
-  meaningful for the large/small numbers in the suite without requiring bit
-  identity of floating-point representations.
-- **Booleans** — compared via `kCFBooleanTrue`/`kCFBooleanFalse` identity so
-  a `true`/`false` is never confused with the `NSNumber` `1`/`0`.
+- **Duplicate object keys** — Darwin `JSONSerialization` keeps the first
+  value for a repeated key; corelibs-foundation keeps the last. The test
+  reduces ours to each (first-wins and last-wins) and passes if either
+  matches, so it stays faithful to the reference on both platforms.
+- **Numbers** — compared as `Decimal` first (exact), then as `Double`. The
+  `Double` fallback compares `Double(text) == n.doubleValue`: both are the
+  nearest `Double` to the same source text. This is required because
+  corelibs-foundation parses non-integer numbers to the nearest `Double`
+  (its `fromJSONNumber` only uses `Decimal` when the digit count exceeds
+  17), and converting that `Double` back through `NSDecimalNumber` is lossy
+  on Linux. `Double(text)` is a pure stdlib parse, so the comparison is
+  consistent across platforms.
+- **Booleans** — compared via `n.boolValue == b`. Both sides parse the same
+  text, so a boolean is always a boolean `NSNumber` and no type-id check is
+  needed. (An earlier version used `kCFBooleanTrue`/`kCFBooleanFalse`
+  identity, which does not compile on Linux; the AGENTS.md rule also
+  forbids CoreFoundation.)
 
 ## Consequences
 
 - The test asserts value-equivalence in the strict-JSON sense, which is what
   the milestone asks for, while the library itself stays lossless.
+- The comparison is written against the platform that is stricter about
+  each difference, so it holds on both Darwin and Linux.
 - If the parser's duplicate-key or number semantics ever change, the test
   will catch a divergence from `JSONSerialization` rather than silently
   passing.
