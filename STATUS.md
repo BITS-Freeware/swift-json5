@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M1 (Values)
-- **Last done:** M1 — `JSON5.Value` + exact `NumberValue` interpretation (Decimal, no Double in the path), typed accessors (Int/Int64/UInt64/Double/Decimal), `-0` sign, overflow, `1e308` fallback. 18 ValueTests pass; conformance 0 problems.
-- **Next step:** M1 — commit, push, check CI; then start M2 (Parser).
+- **Current milestone:** M2 (Parser)
+- **Last done:** M1 (2026-12-03) — `JSON5.Value` + exact `NumberValue` interpretation, typed accessors, `-0`, overflow, `1e308` fallback. 18 ValueTests + conformance green; CI green (bfa2157). M1 done.
+- **Next step:** M2 — read ROADMAP M2, implement the parser (whitespace, comments, unquoted keys, trailing commas, exact numbers), wire into conformance harness, add parser unit tests.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer

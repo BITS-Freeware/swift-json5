@@ -48,10 +48,19 @@ final class ConformanceTests: XCTestCase {
                     failures.append(msg + "\(error)")
                 }
             case (.mustReject, .success):
-                let msg = "accepted but must be rejected: "
-                failures.append(msg + c.id)
+                if ExpectedFailures.mustReject.contains(c.id) {
+                    expected += 1
+                } else {
+                    let msg = "accepted but must be rejected: "
+                    failures.append(msg + c.id)
+                }
             case (.mustReject, .failure):
-                passed += 1
+                if ExpectedFailures.mustReject.contains(c.id) {
+                    let msg = "now rejects but still listed in ExpectedFailures.mustReject: "
+                    failures.append(msg + c.id)
+                } else {
+                    passed += 1
+                }
             }
         }
 
