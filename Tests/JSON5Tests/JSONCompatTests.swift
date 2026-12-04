@@ -70,22 +70,35 @@ final class JSONCompatTests: XCTestCase {
             return zip(a, ra).allSatisfy { equal($0, $1) }
         case .object(let entries):
             guard let ro = r as? [String: Any] else { return false }
-            // First occurrence wins, matching JSONSerialization.
-            var dict: [String: Value] = [:]
-            for e in entries where dict[e.key] == nil {
-                dict[e.key] = e.value
+            // Duplicate keys: Darwin JSONSerialization keeps the first value,
+            // corelibs-foundation keeps the last. Reduce ours to each and pass
+            // if either matches, so the test holds on both platforms.
+            var first: [String: Value] = [:]
+            var last: [String: Value] = [:]
+            for e in entries {
+                if first[e.key] == nil { first[e.key] = e.value }
+                last[e.key] = e.value
             }
-            guard dict.count == ro.count else { return false }
-            for (k, val) in dict {
-                guard let rv = ro[k], equal(val, rv) else { return false }
+            for dict in [first, last] where dict.count == ro.count {
+                if dict.allSatisfy({ k, val in
+                    guard let rv = ro[k] else { return false }
+                    return equal(val, rv)
+                }) {
+                    return true
+                }
             }
-            return true
+            return false
         case .number(let text):
             guard let n = r as? NSNumber else { return false }
             if let d = Value.number(text).decimalValue, d == n.decimalValue {
                 return true
             }
-            if let dd = Value.number(text).doubleValue {
+            // Compare as the nearest Double to the source text. Both platforms'
+            // JSONSerialization parse a non-integer number to the nearest
+            // Double, and `Double(text)` is a pure stdlib parse, so this is
+            // consistent across Darwin and corelibs-foundation (where
+            // NSDecimalNumber's Double conversion is lossy).
+            if let dd = Double(text) {
                 return dd == n.doubleValue
             }
             return false
